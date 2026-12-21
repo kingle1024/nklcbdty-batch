@@ -2,6 +2,7 @@ package com.nklcbdty.batch.nklcbdty.batch.crawler.run;
 
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.Step;
+import org.springframework.batch.core.configuration.annotation.StepScope;
 import org.springframework.batch.core.job.builder.JobBuilder;
 import org.springframework.batch.core.launch.support.RunIdIncrementer;
 import org.springframework.batch.core.repository.JobRepository;
@@ -31,9 +32,13 @@ public class CrawlerBatchConfig {
     }
 
     // --- ItemReader, ItemProcessor, ItemWriter 빈 정의 ---
+    // @StepScope 필수: ListItemReader 는 한 번 읽으면 비어 버린다. 싱글턴이면 컨테이너가 뜬
+    // 첫날만 회사 목록을 읽고, 다음 날부터는 read_count=0 으로 1초 만에 COMPLETED 가 된다
+    // (2026-11 BATCH_STEP_EXECUTION 에서 확인). 스텝 실행마다 새 목록을 만들게 한다.
     @Bean
+    @StepScope
     public ItemReader<String> crawlerDataReader() {
-        return new CrawlerDataReader(); // 이전에 만든 ListItemReader를 반환
+        return new CrawlerDataReader();
     }
 
     @Bean
