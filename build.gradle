@@ -51,6 +51,7 @@ dependencies {
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testImplementation 'org.springframework.batch:spring-batch-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testRuntimeOnly 'com.h2database:h2' // ApplicationContextStartsTest: 운영 DB 없이 컨텍스트 기동 확인
 	implementation 'com.squareup.okhttp3:okhttp' // 최신 버전으로 변경할 수 있습니다
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
     implementation "com.querydsl:querydsl-jpa:${queryDslVersion}:jakarta"
